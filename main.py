@@ -1,44 +1,67 @@
-import numpy as np
+import os
 
-# Sales data: 3 branches, 3 days
-sales = np.array([
-    [100, 200, 150],
-    [300, 250, 400],
-    [180, 220, 350]
-])
+def load_tasks():
+    if not os.path.exists("dodol.txt"):
+        return []
 
-# 1. Array information
-print("===== Array Information =====")
-print("Shape:", sales.shape)
-print("Dimensions:", sales.ndim)
-print("Total Elements:", sales.size)
+    with open("dodol.txt", "r", encoding="utf-8") as file:
+        return [task.rstrip("\n") for task in file]
 
-# 2. Total sales of each day and branch
-print("\n===== Sales Analysis =====")
-daily_sales = np.sum(sales, axis=0)
-branch_sales = np.sum(sales, axis=1)
 
-print("Daily Sales:", daily_sales)
-print("Branch Sales:", branch_sales)
+def save_tasks(tasks):
+    with open("dodol.txt", "w", encoding="utf-8") as file:
+        for task in tasks:
+            file.write(task + "\n")
 
-# 3. Statistical calculations
-print("\n===== Statistics =====")
-print("Average Sales:", np.mean(sales))
-print("Maximum Sales:", np.max(sales))
-print("Minimum Sales:", np.min(sales))
-print("Standard Deviation:", np.std(sales))
+tasks = load_tasks()
+while True:
+    print("1. Add Task")
+    print("2. Show Tasks")
+    print("3. Delete Task")
+    print("4. Exit")
 
-# 4. Filter sales greater than 250
-print("\n===== Sales Filtering =====")
-high_sales = sales[sales > 250]
-print("Sales above 250:", high_sales)
+    choice = input("Choose an option: ")
 
-# 5. Increase second branch sales by 10%
-print("\n===== Sales Increase =====")
-increased_sales = sales[1] * 1.10
-print("Original Sales:", sales[1])
-print("Increased Sales:", increased_sales)
+    if choice == "4":
+        print("Exiting...")
+        break
 
-# 6. Transpose
-print("\n===== Transpose =====")
-print(sales.T)
+    if choice == "1":
+        task = input("Enter your task: ").strip()
+
+        if task :
+            tasks.append(task)
+            save_tasks(tasks)
+            print("Task added!")
+        else:
+            print("Task not found!")
+
+    elif choice == "2":
+        print("Showing tasks...")
+
+        if not tasks:
+            print("Task not found!")
+        else:
+            for task in tasks:
+                print(task)
+
+    elif choice == "3":
+        print("Deleting task...")
+
+        if not tasks:
+            print("Task not found!")
+        else :
+            for index, task in enumerate(tasks, start=1):
+                print(index, task)
+            try:
+                number = int(input("Enter a number: "))
+
+                if number > len(tasks) or number < 1:
+                    print("Task number out of range!")
+                else:
+                    tasks.pop(number - 1)
+                    save_tasks(tasks)
+                    print("Task deleted!")
+            except ValueError:
+                print("Please enter a number!")
+                # Git practice
